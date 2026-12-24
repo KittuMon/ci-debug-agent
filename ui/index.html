@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CI Debug Agent</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">CI operations</p>
+        <h1>Debug Agent</h1>
+      </div>
+      <div class="health">
+        <span id="health-status" class="status status-pending">Checking...</span>
+        <button id="check-health" class="secondary" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <section class="layout">
+      <form id="diagnose-form" class="card form-card">
+        <h2>Investigate a failed run</h2>
+        <label for="repo">Repository</label>
+        <input id="repo" name="repo" placeholder="owner/repository" required pattern="[^\s/]+/[^\s/]+">
+
+        <label for="run-id">GitHub Actions run ID</label>
+        <input id="run-id" name="run-id" type="number" min="1" step="1" placeholder="1234567890" required>
+
+        <button id="submit-button" type="submit">Diagnose failure</button>
+      </form>
+
+      <aside class="card history-card">
+        <h2>Recent diagnoses</h2>
+        <ul id="history"></ul>
+      </aside>
+    </section>
+
+    <section class="card result-card">
+      <h2>Diagnosis</h2>
+      <div id="diagnosis" class="diagnosis">
+        <p class="placeholder">Enter a repository and run ID to begin.</p>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
